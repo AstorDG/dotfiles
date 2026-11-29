@@ -1,7 +1,7 @@
 config_version = 20
 
 [accessibility]
-ui_scale = 1.0500000081956387
+ui_scale = 1.05
 
 [audio]
 enable_notification_sounds = false
@@ -10,26 +10,26 @@ spectrum_frame_rate = 120
 [bar.default]
 background_opacity = 0.0
 capsule = true
-capsule_border = "primary"
+capsule_border = "secondary"
 capsule_fill = "surface"
-capsule_foreground = "on_surface"
-capsule_padding = 4.0
+capsule_foreground = "primary"
+capsule_padding = 3.0
 capsule_radius = 0
-capsule_thickness = 0.9499999824911356
+capsule_thickness = 0.95
+start = [ "control-center", "network", "bar_2", "Ram_Value", "Gpu_Usage", "Cpu_Temp", "Cpu_Usage" ]
 center = [ "session", "audio_visualizer", "launcher" ]
-compositor_blur = false
 end = [ "workspaces", "media", "volume", "clock", "bar" ]
+compositor_blur = false
 font_family = "Fixedsys Excelsior"
-font_scale = 0.75999999046325684
+font_scale = 0.75
 font_weight = 400
 margin_edge = 2
-margin_ends = "0%"
+margin_ends = "1%"
 margin_opposite_edge = 4
 padding = 10
 radius = 0
-scale = 1.7500000186264515
+scale = 1.75
 shadow = false
-start = [ "control-center", "network", "Ram_Value", "Gpu_Usage", "Cpu_Temp", "Cpu_Usage" ]
 thickness = 40
 widget_spacing = 10
 
@@ -38,10 +38,10 @@ hidden_tabs = [ "power", "bluetooth", "weather", "notifications" ]
 show_session_button = false
 sidebar = "full"
 sidebar_section = "full"
-width = 900
+width = 1000
 
-    [[control_center.shortcuts]]
-    type = "wifi"
+[[control_center.shortcuts]]
+type = "wifi"
 
 [desktop_widgets]
 enabled = false
@@ -54,9 +54,9 @@ up = [ "Up", "Ctrl+k" ]
 validate = [ "Return" ]
 
 [lockscreen]
-blur_intensity = 0.29999999329447746
+blur_intensity = 0.3
 tint_color = "#1E1110"
-tint_intensity = 0.60999998636543751
+tint_intensity = 0.6
 transition = [ "pixel" ]
 transition_duration = 2000
 
@@ -86,23 +86,23 @@ widget_order = [
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_container"
-        background_opacity = 0.79000000000000004
-        background_radius = 32.0
-        center_password_text = true
-        input_opacity = 1.0
-        input_radius = 32.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = false
-        show_login_button = false
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = false
-        show_weather = false
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+    background_color = "surface_container"
+    background_opacity = 0.8
+    background_radius = 32.0
+    center_password_text = true
+    input_opacity = 1.0
+    input_radius = 32.0
+    layout = "regular"
+    show_caps_lock = true
+    show_keyboard_layout = false
+    show_login_button = false
+    show_media = true
+    show_media_controls = true
+    show_password_reveal = true
+    show_session_buttons = true
+    show_unlock_hint = false
+    show_weather = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 560.0
@@ -119,13 +119,13 @@ widget_order = [
         background = false
         bloom_intensity = 1.0
         fade_when_idle = true
-        inner_diameter = 0.35000000000000003
+        inner_diameter = 0.35
         primary_color = "on_error"
-        rotation_speed = 0.40000000000000002
+        rotation_speed = 0.4
         secondary_color = "on_error_container"
         sensitivity = 1.5
         visualization_mode = "wave"
-        wave_thickness = 0.90000000000000013
+        wave_thickness = 0.9
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
     box_height = 80.0
@@ -178,11 +178,8 @@ notify_target_reached = false
 weekly_hours = 0.0
 work_week = "custom"
 
-[plugin_settings."thepunkoff/pomodoro"]
-panel_position = "center"
-
 [plugins]
-enabled = [ "aabidk20/yt-music", "hbollon/shift" ]
+enabled = [ "zumik3-del/opencode-go-usage", "hbollon/shift" ]
 
 [shell]
 font_family = "Fixedsys Excelsior"
@@ -192,6 +189,7 @@ polkit_agent = true
     auto_sync = true
 
     [shell.launcher]
+    app_grid = true
     auto_paste = "ctrl_v"
     category_icons_only = true
     compact = true
@@ -201,8 +199,8 @@ polkit_agent = true
     search_position = "top"
     width = 1000
 
-        [shell.launcher.providers.calculator]
-        global = false
+    [shell.launcher.providers.calculator]
+    global = false
 
     [shell.panel]
     border_color = "on_primary"
@@ -215,6 +213,9 @@ polkit_agent = true
     directory = "/home/winston/screen-shots"
     format = "jpeg"
     show_cursor = true
+
+    [shell.screen_corners]
+    size = 1
 
     [[shell.session.actions]]
     action = "lock"
@@ -265,10 +266,12 @@ custom_palette = "cyberpunk"
 mode = "dark"
 source = "custom"
 wallpaper_scheme = "m3-content"
+[theme.templates]
+builtin_ids = [ "luciole" ]
 
 [wallpaper]
 directory = "/home/winston/dotfiles/.config/hypr/wallpapers"
-edge_smoothness = 0.64999998547136784
+edge_smoothness = 0.65
 transition = [ "pixel" ]
 transition_duration = 2000
 transition_on_startup = true
@@ -283,7 +286,10 @@ transition_on_startup = true
     path = "/home/winston/dotfiles/.config/hypr/wallpapers/Teahouse.png"
 
 [widget.Cpu_Temp]
+capsule_border = "primary"
+color = "secondary"
 glyph = "cpu"
+highlight_color = "primary"
 stat = "cpu_temp"
 type = "sysmon"
 
@@ -291,19 +297,30 @@ type = "sysmon"
 glyph = "cpu"
 show_cpu_cores = true
 type = "sysmon"
+capsule_border = "on_hover"
+color = "secondary"
+highlight_color = "primary"
 
 [widget.Gpu_Usage]
 custom_label = "󰾲"
-scale = 1.1000000000000001
+scale = 1.1
 show_glyph = false
 stat = "gpu_usage"
 type = "sysmon"
+highlight_color = "primary"
+color = "#3CDB1F"
+capsule_border = "#ED0DE8"
+capsule_border_width = 0.5
 
 [widget.Ram_Value]
 custom_label = ""
 show_glyph = false
 stat = "ram_used"
 type = "sysmon"
+capsule_border = "primary"
+color = "#33D458"
+highlight_color = "tertiary"
+icon_color = "#4CD433"
 
 [widget.audio_visualizer]
 bands = 30
@@ -313,9 +330,11 @@ color_1 = "secondary"
 color_2 = "hover"
 show_when_idle = true
 width = 80
+capsule_border = "#FF0011"
 
 [widget.bar]
 custom_label = ""
+capsule_border = "on_hover"
 scale = 1.25
 show_glyph = false
 type = "hbollon/shift:bar"
@@ -323,27 +342,56 @@ type = "hbollon/shift:bar"
 [widget.clock]
 format = "{:%a %d %I:%M}"
 scale = 1.25
+capsule_border = "tertiary"
+color = "#00FF00"
 
 [widget.control-center]
 glyph = "settings"
 
 [widget.media]
-font_scale = 0.90000000000000013
+font_scale = 0.9
 rotate_album_art = true
-scale = 1.1500000000000001
+scale = 1.15
+show_progress = true
+color = "secondary"
+capsule_border = "primary"
+capsule_padding = 4
 
 [widget.network]
-scale = 1.1500000000000001
+scale = 1.15
 show_label = false
+capsule_border = "primary"
+color = "#022AFF"
 
 [widget.sysmon]
 custom_label = ""
-scale = 1.1000000000000001
+scale = 1.1
 show_glyph = false
 stat = "ram_pct"
+
+[widget.volume]
+capsule_border = "secondary"
+color = "#3379D4"
+icon_color = "#3379D4"
+mute_color = "secondary"
 
 [widget.workspaces]
 active_pill_size = 2.0
 empty_color = "on_primary"
 labels_only_when_occupied = true
 monitors = [ "*" ]
+capsule_border = "#3CDB1F"
+
+[widget.bar_2]
+capsule_border = "tertiary"
+color = "#48D433"
+custom_label = "󰧑"
+icon_color = "#4CD433"
+scale = 1.25
+show_glyph = false
+type = "zumik3-del/opencode-go-usage:bar"
+
+[widget.bar_3]
+custom_label = ""
+show_glyph = false
+type = "hbollon/shift:bar"

@@ -41,7 +41,7 @@ hl.config({
 		layout = "scrolling",
 	},
 	decoration = {
-		rounding = 25,
+		rounding = 0,
 		rounding_power = 3,
 
 		active_opacity = .9,
