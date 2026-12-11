@@ -189,10 +189,10 @@ polkit_agent = true
     auto_sync = true
 
     [shell.launcher]
-    app_grid = true
+    app_grid = false
     auto_paste = "ctrl_v"
     category_icons_only = true
-    compact = true
+    compact = false
     default_view = "all"
     fetch_exchange_rates = false
     provider_prefix = ">"
