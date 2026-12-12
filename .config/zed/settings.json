@@ -26,22 +26,6 @@
    ]
   },
   "default_profile": "ask",
-  "profiles": {
-   "code": {
-    "name": "code",
-    "tools": {},
-    "enable_all_context_servers": false,
-    "context_servers": {}
-   }
-  },
-  "default_model": {
-   "provider": "opencode",
-   "model": "go/gpt-5.6-luna",
-   "enable_thinking": true,
-   "effort": "medium"
-  },
-  "favorite_models": [],
-  "model_parameters": []
  },
  "cli_default_open_behavior": "existing_window",
  "theme": "Cyberpunk Dark",
@@ -60,12 +44,13 @@
  	"charmed-icons": true,
   	"docker-compose": true,
    "dockerfile": true,
-   "java": true,
    "markdown-oxide": true,
    "tokyo-night": true,
    "zig": true,
    "lua": true,
    "nix": true,
+   "color-highlight": true,
+   "toml": true,
  },
  "disable_ai": false,
  "lsp_document_colors": "background",
@@ -90,60 +75,12 @@
 		"delay_ms": 100,
 		"enabled": true
 	},
-	"ui_font_family": "Monoid Nerd Font",
-	"buffer_font_family": "Monoid Nerd Font",
+	"ui_font_family": "Miracode",
+	"buffer_font_family": "Miracode",
 	"buffer_font_features": {
 		"calt": true,
 		"liga": true
 	},
-	"wsl_connections": [
-  {
-   "distro_name": "FedoraLinux-44",
-   "user": null,
-   "projects": [
-    {
-     "paths": [
-      "/home/amgoujon"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/Obsidian_Vaults"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/Obsidian_Vaults/./"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/code/docker-testing/./"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/code/infrastructure"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/code/infrastructure/./"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/code/pokedex"
-     ]
-    },
-    {
-     "paths": [
-      "/home/amgoujon/code/virtual_tcm"
-     ]
-    }
-   ]
-  }
- ],
 	"telemetry": {
 		"diagnostics": true,
 		"metrics": false

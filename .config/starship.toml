@@ -33,6 +33,7 @@ style = "bg:cyan fg:black"
 Windows = ""
 Macos = "󰀵"
 Arch = "󰣇"
+NixOS = ""
 
 [username]
 show_always = true
