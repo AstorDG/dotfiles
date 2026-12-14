@@ -35,6 +35,8 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
+  programs.ssh.startAgent = true;
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
