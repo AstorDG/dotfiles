@@ -11,6 +11,9 @@ if status is-interactive
 
 	abbr -a nrbd sudo darwin-rebuild switch --flake .#Astors-MacBook-Air
 	abbr -a nud sudo nix flake update
+
+	abbr -a rebuild sudo nixos-rebuild switch --impure --flake .
+	abbr -a update nix flake update
 	# fish_add_path
 
 	starship init fish | source
