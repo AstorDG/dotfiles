@@ -40,7 +40,7 @@
  "search": {
   "include_ignored": true
  },
- "auto_install_extension": {
+ "auto_install_extensions": {
  	"charmed-icons": true,
   	"docker-compose": true,
    "dockerfile": true,
@@ -75,8 +75,8 @@
 		"delay_ms": 100,
 		"enabled": true
 	},
-	"ui_font_family": "Miracode",
-	"buffer_font_family": "Miracode",
+	"ui_font_family": "Monoid Nerd Font",
+	"buffer_font_family": "Monoid Nerd Font",
 	"buffer_font_features": {
 		"calt": true,
 		"liga": true
@@ -91,9 +91,9 @@
 	"vim_mode": true,
 	"icon_theme": {
 		"mode": "light",
-		"light": "Base Charmed Icons",
+		"light": "Soft Charmed Icons",
 		"dark": "Light Charmed Icons"
 	},
 	"ui_font_size": 16,
-	"buffer_font_size": 15,
+	"buffer_font_size": 16,
 }

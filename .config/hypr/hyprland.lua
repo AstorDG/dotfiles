@@ -10,7 +10,7 @@ hl.monitor({output = "", mode = "preferred", position = "auto", scale = 1})
 -------------------
 local terminal = "ghostty"
 local fileManager = "luciole"
-local browser = "zen-browser"
+local browser = "firefox"
 
 -----------------
 --- AUTOSTART ---

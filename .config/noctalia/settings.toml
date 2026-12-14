@@ -20,7 +20,7 @@ start = [ "control-center", "network", "bar_2", "Ram_Value", "Gpu_Usage", "Cpu_T
 center = [ "session", "audio_visualizer", "launcher" ]
 end = [ "workspaces", "media", "volume", "clock", "bar" ]
 compositor_blur = false
-font_family = "Fixedsys Excelsior"
+font_family = "Monoid Nerd Font"
 font_scale = 0.75
 font_weight = 400
 margin_edge = 2
@@ -385,13 +385,12 @@ capsule_border = "#3CDB1F"
 [widget.bar_2]
 capsule_border = "tertiary"
 color = "#48D433"
-custom_label = "󰧑"
 icon_color = "#4CD433"
-scale = 1.25
-show_glyph = false
+scale = 1
+show_glyph = true
 type = "zumik3-del/opencode-go-usage:bar"
 
 [widget.bar_3]
-custom_label = ""
+custom_label = ""
 show_glyph = false
 type = "hbollon/shift:bar"
