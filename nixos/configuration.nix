@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, zen-browser, luciole, ... }:
+{ config, pkgs, luciole, ... }:
 
 {
   imports =
@@ -35,17 +35,20 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  programs.ssh.startAgent = true;
 
+  ## Programs to enable
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
-
-  programs.steam = {
+  programs.noctalia = {
     enable = true;
+    recommendedServices.enable = true;
   };
 
+  programs.fish.enable = true;
+  programs.steam.enable = true;
+  programs.ssh.startAgent = true;
   programs.luciole.enable = true;
   xdg.mime.defaultApplications = {
     "inode/directory"   = "dev.noctalia.luciole.desktop";
@@ -53,8 +56,8 @@
   };
 
   services.displayManager.noctalia-greeter = {
-  enable = true;
-  settings = {
+  	enable = true;
+   	settings = {
     cursor.size = 24;
     keyboard.layout = "us";
   };
@@ -64,7 +67,6 @@
     };
   };
 
-  programs.fish.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."winston" = {
@@ -75,47 +77,40 @@
   };
 
 
-  programs.zsh = {
-    enable = true;
-  };
-
-  programs.noctalia = {
-    enable = true;
-    recommendedServices.enable = true;
-  };
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+  ## Cli packages
     wget
     git
     jujutsu
+    lsd
     stow
+    starship
     fish
     neovim
+    btop
+
+    ## Gui Packages
     zed-editor-fhs
     ghostty
-    cava
-    starship
-    opencode
     opencode-desktop
-    lsd
-    rofi
-    zig
     obsidian
     firefox
-    hyprlock
-    hyprpaper
-    hyprshot
-    waybar
-    wlogout
-   
-   zen-browser.packages.${pkgs.system}.default
-     
+
+    ## Programming Packages
+    zig
+    opencode
+
+    ## Cursor
+    catppuccin-cursors.latteRed
   ];
+
+
+  ## Font packages
   fonts.packages = with pkgs; [
   	nerd-fonts.monoid
     	miracode
@@ -123,7 +118,5 @@
   ];
 
   environment.variables.EDITOR = "zed";
-
   system.stateVersion = "26.05";
-
 }
