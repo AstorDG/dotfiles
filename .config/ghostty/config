@@ -21,10 +21,9 @@ cursor-text   = #FFFFFF
 # Keybind Section
 keybind = ctrl+r=reload_config
 keybind = alt+c=copy_url_to_clipboard
-keybind = ctrl+c=copy_to_clipboard
+keybind = ctrl+shift+c=copy_to_clipboard
 keybind = ctrl+v=paste_from_clipboard
 keybind = ctrl+a=select_all
-keybind = ctrl+shift+c=open_config
 keybind = ctrl+i=inspector:toggle
 keybind = super+q=quit
 keybind = ctrl+==increase_font_size:1.0

@@ -75,8 +75,9 @@
 		"delay_ms": 100,
 		"enabled": true
 	},
-	"ui_font_family": "Monoid Nerd Font",
-	"buffer_font_family": "Monoid Nerd Font",
+	"ui_font_family": "Miracode",
+	"buffer_font_family": "Miracode",
+	"buffer_font_fallbacks": ["Monoid Nerd Font"],
 	"buffer_font_features": {
 		"calt": true,
 		"liga": true

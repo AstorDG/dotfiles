@@ -11,6 +11,7 @@ hl.monitor({output = "", mode = "preferred", position = "auto", scale = 1})
 local terminal = "ghostty"
 local fileManager = "luciole"
 local browser = "firefox"
+local editor = "zeditor"
 
 -----------------
 --- AUTOSTART ---
@@ -22,6 +23,9 @@ end)
 -- Environment Variables
 
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "catppuccin-latte-red-cursors")
+-- hl.env("HYPRCURSOR_SIZE", "24")
+-- hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 
 ---------------------
 --- LOOK AND FEEL ---
@@ -98,6 +102,7 @@ hl.animation({leaf = "workspaces", enabled = true, speed = 2.0, bezier = "easeIn
 hl.bind("SUPER + ALT + T", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + ALT + F", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd(browser))
+hl.bind("SUPER + ALT + Z", hl.dsp.exec_cmd(editor))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 
 hl.bind("SUPER + BACKSPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
