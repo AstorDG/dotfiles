@@ -85,20 +85,8 @@ map('n', '<Esc>', '<cmd>nohlsearch<CR>')
 -- Diagnostic keymaps
 map('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
---  Use CTRL+<hjkl> to switch between windows
-map('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-map('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-map('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-map('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
-
--- Neovim Splits
-map('n', '<M-v>', '<cmd>vsplit<cr>', { desc = 'Create a vertial split' })
-map('n', '<M-b>', '<cmd>split<cr>', { desc = 'Create a horizontal split' })
-map('n', '<M-g>', '<cmd>q<cr>', { desc = 'Close a split' })
-
 -- Visual Block mode
 map('n', '<M-v>', '<C-v>', {desc = 'visual block mode'})
-
 
 -- Highlight when yanking (copying) text
 vim.api.nvim_create_autocmd('TextYankPost', {
@@ -111,7 +99,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 -- ========================== PLUGINS =========================
 vim.opt.packpath:prepend(vim.fn.stdpath 'data' .. '/site')
-
 vim.pack.add {
 
   -- Dependency plugins
@@ -132,9 +119,6 @@ vim.pack.add {
   -- Allows for quick navigation of text and better highlighting from f
   { src = 'https://github.com/folke/flash.nvim' },
 
-  -- Another collection of plugins. Mostly used for lazygit integration
-  { src = 'https://github.com/folke/snacks.nvim' },
-
   -- Used to install language parsers for tree sitter support
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
 
@@ -149,14 +133,11 @@ require('nvim-treesitter').setup {
   ensure_installed = { 'lua' },
 }
 
-
 require('snacks').setup {
   image = { enabled = true },
-  lazygit = { enabled = true },
   -- Shows how nested you are in curly braces or parenthasis for better clarity
   indent = { enabled = true },
   input = { enabled = true },
-  notifier = { enabled = true },
 }
 
 require('which-key').setup {
@@ -164,11 +145,7 @@ require('which-key').setup {
     mappings = vim.g.have_nerd_font,
   },
   spec = {
-    { '<leader>s', group = '[S]earch', icon = '󰍉' },
     { '<leader>t', group = '[T]oggle' },
-    { '<leader>r', group = 'Ba[r]bar', icon = '󰓩' },
-    { '<leader>d', group = '[D]ebug', icon = '' },
-    { '<leader>o', group = '[O]pencode', icon = '󰵰' },
   },
   win = {
     width = { min = 2.0 },
@@ -180,74 +157,17 @@ require('nvim-autopairs').setup {
   event = 'InsertEnter',
 }
 
--- The color and highlight overrides is my own baked catppuccin color
--- Use https://catbbrew.com/design to preivew custom brewed flavours
+-- Catppuccin theme
 require('catppuccin').setup {
   flavour = 'mocha',
-  dim_inactive = {
-    enabled = true,
-    shade = 'dark',
-    percentage = 0.2,
-  },
   default_integrations = true,
   integrations = {
     gitsigns = true,
-    neotree = true,
     treesitter = true,
-    barbar = true,
-    telescope = true,
-    mason = true,
     mini = {
       enabled = true,
     },
     which_key = true,
-  },
-  color_overrides = {
-    mocha = {
-      -- Not sure what this color does
-      crust = '#FFFFFF',
-      -- Color of the neo-tree background
-      mantle = '#000000',
-      -- Color of the text editor background
-      base = '#000000',
-      -- Color of the current line highlight
-      surface0 = '#444444',
-      -- Color of the background of currently highlighted text.
-      surface1 = '#5c5c5c',
-      -- Unselected Tab name and folder lines.
-      overlay0 = '#D90202',
-      -- Comments and periods/commas and parens, brackets and curly brackets.
-      overlay2 = '#3379D4',
-      -- Git branch and language in status line.
-      subtext1 = '#33D4C4',
-      -- File names, gitsigns, commands, file name on the status bar, indent_line context, indentation sign.
-      text = '#33D4C4',
-      -- Folder color in neo-tree the background for normal mode the border for the buffers.
-      blue = '#D90202',
-      -- Yank and litagure color ->, =, <=
-      sky = '#D43394',
-      -- Insert mode, string, added color on the side bar
-      green = '#FECEA0',
-      -- Color of git changes and unsaved files
-      yellow = '#D90202',
-      -- Booleans and integers
-      peach = '#D90202',
-      -- Color of replace mode.
-      red = '#3379D4',
-      -- Visiual mode, new files, changed file folders, return and function keywords.
-      mauve = '#2CB03C',
-      -- Not sure
-      flamingo = '#2CB03C',
-    },
-  },
-  highlight_overrides = {
-    mocha = function()
-      return {
-        Comment = { fg = '#69838C' },
-        LineNr = { fg = '#69838C' },
-        CursorLineNr = { fg = '#33D4C4' },
-      }
-    end,
   },
 }
 -- Sets Catppuccin as the color scheme for Neovim
