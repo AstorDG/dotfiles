@@ -15,7 +15,7 @@ shell-integration = fish
 
 #Shaders and colors
 custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl
-cursor-color  = #600C90
+cursor-color  = #A70BBF
 cursor-text   = #FFFFFF
 
 # Keybind Section

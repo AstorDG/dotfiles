@@ -89,10 +89,10 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
     background_color = "surface_container"
     background_opacity = 0.8
-    background_radius = 32.0
+    background_radius = 0.0
     center_password_text = true
     input_opacity = 1.0
-    input_radius = 32.0
+    input_radius = 0.0
     layout = "regular"
     show_caps_lock = true
     show_keyboard_layout = false
@@ -117,14 +117,15 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
         background = false
+        bar_width = 0.7
         bloom_intensity = 1.0
         fade_when_idle = true
-        inner_diameter = 0.35
-        primary_color = "on_error"
-        rotation_speed = 0.4
-        secondary_color = "on_error_container"
-        sensitivity = 1.5
-        visualization_mode = "wave"
+        inner_diameter = 0.45
+        primary_color = "tertiary"
+        rotation_speed = 1.1
+        secondary_color = "error"
+        sensitivity = 1.6
+        visualization_mode = "bars"
         wave_thickness = 0.9
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
@@ -141,9 +142,10 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
         background_opacity = 1.0
         background_padding = 6
-        background_radius = 32
+        background_radius = 0
         center_text = true
         clock_style = "digital"
+        color = "primary"
         format = "{:%D}"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
@@ -158,10 +160,12 @@ widget_order = [
     type = "clock"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background_color = "surface"
         background_opacity = 1.0
         background_padding = 5
-        background_radius = 32
+        background_radius = 0
         clock_style = "digital"
+        color = "error"
         format = "{:%I:%M}"
 
 [notification]
@@ -225,39 +229,43 @@ polkit_agent = true
     variant = "default"
 
     [[shell.session.actions]]
-    action = "logout"
+    action = "lock_and_suspend"
     countdown_seconds = 0.0
     enabled = true
     shortcut = "2"
     variant = "default"
 
     [[shell.session.actions]]
-    action = "lock_and_suspend"
-    countdown_seconds = 0.0
+    action = "command"
+    command = "systemctl hibernate"
+    countdown_seconds = 1.0
     enabled = true
-    shortcut = "3"
+    label = "Hibernate"
+    glyph = "hibernate"
     variant = "default"
+    shortcut = "3"
 
     [[shell.session.actions]]
-    action = "reboot"
+    action = "logout"
     countdown_seconds = 0.0
     enabled = true
     shortcut = "4"
     variant = "default"
 
     [[shell.session.actions]]
-    action = "shutdown"
+    action = "reboot"
     countdown_seconds = 0.0
     enabled = true
     shortcut = "5"
-    variant = "destructive"
+    variant = "default"
 
     [[shell.session.actions]]
-    action = "command"
-    command = "notify-send 'Noctalia' 'Custom session entry'"
+    action = "shutdown"
     countdown_seconds = 0.0
     enabled = true
-    variant = "default"
+    shortcut = "6"
+    variant = "destructive"
+
 
 [theme]
 builtin = "Tokyo-Night"
@@ -288,6 +296,7 @@ transition_on_startup = true
 [widget.Cpu_Temp]
 capsule_border = "primary"
 color = "secondary"
+icon_color = "secondary"
 glyph = "cpu"
 highlight_color = "primary"
 stat = "cpu_temp"
@@ -297,8 +306,9 @@ type = "sysmon"
 glyph = "cpu"
 show_cpu_cores = true
 type = "sysmon"
-capsule_border = "on_hover"
-color = "secondary"
+capsule_border = "tertiary"
+color = "error"
+icon_color = "error"
 highlight_color = "primary"
 
 [widget.Gpu_Usage]
@@ -308,33 +318,35 @@ show_glyph = false
 stat = "gpu_usage"
 type = "sysmon"
 highlight_color = "primary"
-color = "#3CDB1F"
-capsule_border = "#ED0DE8"
-capsule_border_width = 0.5
+color = "tertiary"
+icon_color = "tertiary"
+capsule_border = "error"
+capsule_border_width = 1.0
 
 [widget.Ram_Value]
 custom_label = ""
 show_glyph = false
 stat = "ram_used"
 type = "sysmon"
-capsule_border = "primary"
-color = "#33D458"
+capsule_border = "secondary"
+color = "hover"
 highlight_color = "tertiary"
-icon_color = "#4CD433"
+icon_color = "primary"
 
 [widget.audio_visualizer]
 bands = 30
 capsule_padding = 0
 color = "tertiary"
-color_1 = "secondary"
-color_2 = "hover"
+color_1 = "error"
+color_2 = "tertiary"
 show_when_idle = true
 width = 80
-capsule_border = "#FF0011"
+capsule_border = "primary"
 
 [widget.bar]
-custom_label = ""
-capsule_border = "on_hover"
+custom_label = ""
+capsule_border = "error"
+color = "tertiary"
 scale = 1.25
 show_glyph = false
 type = "hbollon/shift:bar"
@@ -342,8 +354,9 @@ type = "hbollon/shift:bar"
 [widget.clock]
 format = "{:%a %d %I:%M}"
 scale = 1.25
-capsule_border = "tertiary"
-color = "#00FF00"
+capsule_border = "secondary"
+color = "primary"
+icon_color = "primary"
 
 [widget.control-center]
 glyph = "settings"
@@ -361,7 +374,7 @@ capsule_padding = 4
 scale = 1.15
 show_label = false
 capsule_border = "primary"
-color = "#022AFF"
+color = "hover"
 
 [widget.sysmon]
 custom_label = ""
@@ -370,9 +383,9 @@ show_glyph = false
 stat = "ram_pct"
 
 [widget.volume]
-capsule_border = "secondary"
-color = "#3379D4"
-icon_color = "#3379D4"
+capsule_border = "tertiary"
+color = "error"
+icon_color = "error"
 mute_color = "secondary"
 
 [widget.workspaces]
@@ -380,12 +393,12 @@ active_pill_size = 2.0
 empty_color = "on_primary"
 labels_only_when_occupied = true
 monitors = [ "*" ]
-capsule_border = "#3CDB1F"
+capsule_border = "error"
 
 [widget.bar_2]
-capsule_border = "tertiary"
-color = "#48D433"
-icon_color = "#4CD433"
+capsule_border = "secondary"
+color = "error"
+icon_color = "error"
 scale = 1
 show_glyph = true
 type = "zumik3-del/opencode-go-usage:bar"
