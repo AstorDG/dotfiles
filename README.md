@@ -623,7 +623,7 @@ Stow creates symlinks from the dotfiles repo to where your system expects them. 
 - exit nano and run sudo nixos-rebuild switch
 - This shouldn't take too long and should work
 - Then cd into your home folder and run git clone this repo: `git clone https://github.com/AstorDG/dotfiles.git`
-- Then cd into this folder and run `sudo nixos-rebuild switch --impure --flake .`
+- Then cd into the dotfiles/nixos folder and run `sudo nixos-rebuild switch --impure --flake .`
 - The impure flag lets the rebuild go through with a dirty git tree which maybe the case.
 - the flake flag specifies that this rebuild is using the flake
 - This should work and you now have all the required packages.
