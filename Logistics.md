@@ -29,5 +29,5 @@
 ## Fonts and their download links
 - [MonoidNerdFont](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/Monoid.zip)
 - [JetBrainsMono](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/JetBrainsMono.zip)
-- [Miracode](hthettps://github.com/IdreesInc/Miracode)
+- [Miracode](https://github.com/IdreesInc/Miracode)
 - [Nerdfont](https://www.nerdfonts.com/#home)
