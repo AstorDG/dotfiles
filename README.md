@@ -25,23 +25,14 @@ https://github.com/user-attachments/assets/d2a6a672-2746-4642-b1cd-7b2db4c76ccf
 <details>
 <summary>📸 Click to view all screenshots</summary>
 
-### Waybar + Wallpaper
-![Waybar + Wallpaper](showoff_assets/Waybar_Wallpaper.png)
+### Bar + Wallpaper
+![Bar + Wallpaper](showoff_assets/Bar_Wallpaper.jpg)
 
-### Neovim + Tmux
-![Neovim + Tmux](showoff_assets/Nvim_Tmux.png)
+### Zed + Luciole
+![Zed + Luciole](showoff_assets/Zed_Luciole.jpg)
 
-### Rofi
-![Rofi](showoff_assets/Rofi.png)
-
-### Wlogout
-![Wlogout](showoff_assets/wlogout.png)
-
-### Btop + Cava
-![Btop + Cava](showoff_assets/Btop_Cava.png)
-
-### Zen Browser
-![Zen Browser](showoff_assets/Zen.png)
+### Launcher
+![Launcher](showoff_assets/Launcher.jpg)
 
 </details>
 
