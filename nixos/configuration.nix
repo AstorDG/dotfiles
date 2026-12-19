@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, luciole, ... }:
+{ config, pkgs, lib, luciole, ... }:
 
 {
 	imports =
@@ -35,6 +35,19 @@
 	# Select internationalisation properties.
 	i18n.defaultLocale = "en_US.UTF-8";
 
+	# Pin Realtek RTL8852CE firmware to 20261019 (20261124 breaks this card)
+	hardware.firmware = [
+		(lib.hiPrio (pkgs.runCommand "rtw8852c-fw-20261019" {
+	    	src = pkgs.fetchurl {
+	        url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtw89/rtw8852c_fw-2.bin?h=20261019";
+	        hash = "sha256-kW6H0UcLzlQAcS9T1BmuaKD0TYWGcMV+EY1PCx2JxbQ=";
+		    };
+		} ''
+			mkdir -p $out/lib/firmware/rtw89
+			cp $src $out/lib/firmware/rtw89/rtw8852c_fw-2.bin
+			''))
+  		];
+
 	## Programs to enable
 	programs.hyprland = {
 	    enable = true;
@@ -47,7 +60,6 @@
 
 	programs.fish.enable = true;
 	programs.steam.enable = true;
-	programs.ssh.startAgent = true;
 	programs.luciole.enable = true;
 	xdg.mime.defaultApplications = {
 		"inode/directory"   = "dev.noctalia.luciole.desktop";
@@ -65,6 +77,9 @@
 		name = "Bibata-Modern-Ice";
 		};
 	};
+
+	services.gnome.gnome-keyring.enable = true;
+	security.pam.services.login.enableGnomeKeyring = true;
 
 
 	# Define a user account. Don't forget to set a password with ‘passwd’.

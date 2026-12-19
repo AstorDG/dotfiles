@@ -7,54 +7,58 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
- "cursor_blink": false,
- "agent": {
-  "tool_permissions": {
-   "tools": {
-    "fetch": {
-     "default": "allow"
-    }
-   }
+	"agent": {
+  "default_model": {
+   "provider": "opencode",
+   "model": "go/claude-haiku-5-5",
+   "enable_thinking": true,
+   "effort": "high"
   },
-  "sandbox_permissions": {
-   "network_hosts": [
-    "zed.dev",
-    "raw.githubusercontent.com",
-    "ziglang.org",
-    "api.github.com",
-    "github.com"
-   ]
-  },
-  "default_profile": "ask",
+  "favorite_models": [],
+  "model_parameters": []
  },
- "cli_default_open_behavior": "existing_window",
- "theme": "Cyberpunk Dark",
- "git_panel": {
-  "sort_by": "path",
-  "group_by": "status",
-  "tree_view": true
+ "agent_servers": {
+  
  },
- "cursor_animation": {"enabled": true},
- "soft_wrap": "bounded",
- "preferred_line_length": 100,
- "search": {
-  "include_ignored": true
- },
- "auto_install_extensions": {
- 	"charmed-icons": true,
-  	"docker-compose": true,
-   "dockerfile": true,
-   "markdown-oxide": true,
-   "tokyo-night": true,
-   "zig": true,
-   "lua": true,
-   "nix": true,
-   "color-highlight": true,
-   "toml": true,
- },
- "disable_ai": false,
- "lsp_document_colors": "background",
- "scroll_beyond_last_line": "off",
+ "project_panel": {
+		"dock": "right"
+	},
+	"outline_panel": {
+		"dock": "right"
+	},
+	"collaboration_panel": {
+		"dock": "right"
+	},
+	"cursor_blink": false,
+	"cli_default_open_behavior": "existing_window",
+	"theme": "Cyberpunk Dark",
+	"git_panel": {
+		"dock": "right",
+		"sort_by": "path",
+		"group_by": "status",
+		"tree_view": true
+	},
+	"cursor_animation": {"enabled": true},
+	"soft_wrap": "bounded",
+	"preferred_line_length": 100,
+	"search": {
+		"include_ignored": true
+	},
+	"auto_install_extensions": {
+		"charmed-icons": true,
+		"docker-compose": true,
+		"dockerfile": true,
+		"markdown-oxide": true,
+		"tokyo-night": true,
+		"zig": true,
+		"lua": true,
+		"nix": true,
+		"color-highlight": true,
+		"toml": true,
+	},
+	"disable_ai": false,
+	"lsp_document_colors": "background",
+	"scroll_beyond_last_line": "off",
 	"inlay_hints": {
 		"enabled": true
 	},
@@ -75,7 +79,7 @@
 		"delay_ms": 100,
 		"enabled": true
 	},
-	"ui_font_family": "Miracode",
+	"ui_font_family": "MonaspiceAr Nerd Font",
 	"buffer_font_family": "Miracode",
 	"buffer_font_fallbacks": ["Monoid Nerd Font"],
 	"buffer_font_features": {
